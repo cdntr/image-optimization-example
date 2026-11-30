@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive images with edge resizing</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+    img { max-width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <h1>One image file, every size and format from the edge</h1>
+
+  <!--
+    Upload one large original (here: hero.jpg). The browser picks a width from srcset;
+    the edge resizes it (?w=) and converts it to AVIF or WebP according to the browser's
+    Accept header. The URLs stay plain .jpg, so no <picture> element is needed.
+    width and height on the <img> are the original's ratio, to keep the layout stable.
+  -->
+  <img
+    src="https://www.example.com/images/hero.jpg?w=960"
+    srcset="https://www.example.com/images/hero.jpg?w=480 480w,
+            https://www.example.com/images/hero.jpg?w=960 960w,
+            https://www.example.com/images/hero.jpg?w=1440 1440w,
+            https://www.example.com/images/hero.jpg 2400w"
+    sizes="(max-width: 960px) 100vw, 960px"
+    width="2400" height="1350"
+    alt="Hero image"
+    fetchpriority="high">
+
+  <!-- Thumbnails: a fixed box. With both w and h the image is fitted inside the box. -->
+  <img src="https://www.example.com/images/product-42.jpg?w=300&amp;h=300"
+       width="300" height="300" loading="lazy" alt="Product 42">
+</body>
+</html>
