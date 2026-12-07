@@ -57,7 +57,7 @@ Real output from cdn.com.tr's own site, which runs on CDNTR with WebP + AVIF (30
 $ WIDTHS=480 ./scripts/compare-formats.sh https://cdn.com.tr/assets/img/headerpage/invoice.jpg
 
 https://cdn.com.tr/assets/img/headerpage/invoice.jpg
-edge server: 185.70.96.9
+edge server: <edge IP>
 
 size     client         status type              bytes  vs base  cache       vary
 full     plain          200    image/jpeg        51964   100.0%  HIT->HIT    Accept
